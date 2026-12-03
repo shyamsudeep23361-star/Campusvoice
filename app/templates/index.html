@@ -3,50 +3,267 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CampusVoice</title>
+    <title>CampusVoice — Student Complaint Portal</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
-    <main class="container">
-        <header class="hero">
-            <h1>CampusVoice</h1>
-            <p class="subtitle">Student feedback &amp; campus community platform</p>
-        </header>
+    <header id="app-navbar" class="navbar" hidden>
+        <div class="navbar-inner">
+            <div class="brand">
+                <span class="brand-mark" aria-hidden="true">CV</span>
+                <span class="brand-name">CampusVoice</span>
+            </div>
+            <div id="nav-user-info" class="nav-user">
+                <div class="nav-profile-meta">
+                    <span id="nav-user-name" class="nav-name"></span>
+                    <span id="nav-user-sub" class="nav-sub"></span>
+                </div>
+                <button id="logout-btn" type="button" class="btn btn-secondary btn-sm">Logout</button>
+            </div>
+        </div>
+    </header>
 
-        <section class="status-card" aria-live="polite">
-            <h2>System Status</h2>
-            <p id="health-status" class="status-text">Checking backend connection...</p>
+    <main class="page-shell">
+        <section id="auth-view" class="auth-split">
+            <aside class="auth-brand-panel">
+                <div class="brand brand-lg">
+                    <span class="brand-mark" aria-hidden="true">CV</span>
+                    <span class="brand-name">CampusVoice</span>
+                </div>
+                <h1 class="brand-headline">Your voice for a better campus.</h1>
+                <p class="brand-copy">
+                    Report campus issues, track resolution progress, and collaborate with administration through a verified student portal.
+                </p>
+                <div class="status-pill-box">
+                    <span id="health-status" class="status-text">Checking backend connection...</span>
+                </div>
+            </aside>
+
+            <section class="auth-form-panel">
+                <div class="card auth-card" aria-live="polite">
+                    <!-- LOGIN PANEL -->
+                    <div id="login-panel">
+                        <div class="auth-header">
+                            <h2>Welcome back</h2>
+                            <p class="auth-subtitle">Sign in with your verified college email.</p>
+                        </div>
+
+                        <form id="login-form" novalidate>
+                            <div class="form-group">
+                                <label for="login-email">College Email</label>
+                                <input id="login-email" type="email" placeholder="student@university.edu" autocomplete="email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="login-password">Password</label>
+                                <div class="password-wrap">
+                                    <input id="login-password" type="password" placeholder="Enter your password" autocomplete="current-password" required>
+                                    <button type="button" class="toggle-password" data-target="login-password" aria-label="Show password">Show</button>
+                                </div>
+                            </div>
+                            <div class="auth-links-row">
+                                <button id="go-forgot-btn" type="button" class="link-btn">Forgot password?</button>
+                            </div>
+                            <button id="login-btn" type="submit" class="btn btn-primary btn-full">Sign In</button>
+                        </form>
+
+                        <div id="resend-verification-box" class="notice-box notice-warn" hidden>
+                            <p>Your email address is not verified yet. Please check your inbox and click the verification link.</p>
+                            <button id="resend-verification-btn" type="button" class="btn btn-secondary btn-sm">Resend Verification Email</button>
+                        </div>
+
+                        <p id="login-feedback" class="auth-feedback"></p>
+
+                        <p class="auth-switch">
+                            New to CampusVoice?
+                            <button id="go-register-btn" type="button" class="link-btn">Create an account</button>
+                        </p>
+                    </div>
+
+                    <!-- REGISTER PANEL -->
+                    <div id="register-panel" hidden>
+                        <div class="auth-header">
+                            <h2>Create student account</h2>
+                            <p class="auth-subtitle">Register with your university details.</p>
+                        </div>
+
+                        <form id="register-form" novalidate>
+                            <div class="form-row-2">
+                                <div class="form-group">
+                                    <label for="reg-full-name">Full Name</label>
+                                    <input id="reg-full-name" type="text" maxlength="120" placeholder="e.g. Ananya Rao" autocomplete="name" required>
+                                    <span class="field-error" id="err-full-name"></span>
+                                </div>
+                                <div class="form-group">
+                                    <label for="reg-usn">USN (University Seat Number)</label>
+                                    <input id="reg-usn" type="text" maxlength="30" placeholder="Enter your USN" required>
+                                    <span class="field-error" id="err-usn"></span>
+                                </div>
+                            </div>
+
+                            <div class="form-row-2">
+                                <div class="form-group">
+                                    <label for="reg-phone">Phone Number</label>
+                                    <input id="reg-phone" type="tel" maxlength="20" placeholder="10-digit mobile number" autocomplete="tel" required>
+                                    <span class="field-error" id="err-phone"></span>
+                                </div>
+                                <div class="form-group">
+                                    <label for="reg-department">Department</label>
+                                    <select id="reg-department" required>
+                                        <option value="">Select department</option>
+                                        <option value="CSE">CSE — Computer Science and Engineering</option>
+                                        <option value="CSDS">CSDS — Computer Science and Data Science</option>
+                                        <option value="CS(ICB)">CS(ICB) — Computer Science (IoT, Cybersecurity &amp; Blockchain)</option>
+                                        <option value="CSD">CSD — Computer Science and Design</option>
+                                        <option value="ISE">ISE — Information Science and Engineering</option>
+                                        <option value="AIML">AIML — Artificial Intelligence and Machine Learning</option>
+                                        <option value="MECH">MECH — Mechanical Engineering</option>
+                                        <option value="CIVIL">CIVIL — Civil Engineering</option>
+                                        <option value="AGRI">AGRI — Agricultural Engineering</option>
+                                        <option value="ECE">ECE — Electronics and Communication Engineering</option>
+                                    </select>
+                                    <span class="field-error" id="err-department"></span>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="reg-email">College Email Address</label>
+                                <input id="reg-email" type="email" placeholder="student@university.edu" autocomplete="email" required>
+                                <span class="field-error" id="err-email"></span>
+                            </div>
+
+                            <div class="form-row-2">
+                                <div class="form-group">
+                                    <label for="reg-password">Password</label>
+                                    <div class="password-wrap">
+                                        <input id="reg-password" type="password" placeholder="Min. 6 characters" autocomplete="new-password" required>
+                                        <button type="button" class="toggle-password" data-target="reg-password" aria-label="Show password">Show</button>
+                                    </div>
+                                    <div class="strength-meter" aria-hidden="true">
+                                        <div id="strength-bar" class="strength-bar"></div>
+                                    </div>
+                                    <span id="strength-label" class="strength-label"></span>
+                                    <span class="field-error" id="err-password"></span>
+                                </div>
+                                <div class="form-group">
+                                    <label for="reg-confirm-password">Confirm Password</label>
+                                    <div class="password-wrap">
+                                        <input id="reg-confirm-password" type="password" placeholder="Re-enter password" autocomplete="new-password" required>
+                                        <button type="button" class="toggle-password" data-target="reg-confirm-password" aria-label="Show password">Show</button>
+                                    </div>
+                                    <span class="field-error" id="err-confirm-password"></span>
+                                </div>
+                            </div>
+
+                            <button id="register-btn" type="submit" class="btn btn-primary btn-full">Create Account</button>
+                        </form>
+
+                        <p id="register-feedback" class="auth-feedback"></p>
+
+                        <p class="auth-switch">
+                            Already have an account?
+                            <button id="go-login-from-reg-btn" type="button" class="link-btn">Sign in</button>
+                        </p>
+                    </div>
+
+                    <!-- FORGOT PASSWORD PANEL -->
+                    <div id="forgot-panel" hidden>
+                        <div class="auth-header">
+                            <h2>Reset password</h2>
+                            <p class="auth-subtitle">Enter your registered email to receive a reset link.</p>
+                        </div>
+
+                        <form id="forgot-form" novalidate>
+                            <div class="form-group">
+                                <label for="forgot-email">College Email Address</label>
+                                <input id="forgot-email" type="email" placeholder="student@university.edu" autocomplete="email" required>
+                            </div>
+                            <button id="forgot-btn" type="submit" class="btn btn-primary btn-full">Send Reset Link</button>
+                        </form>
+
+                        <p id="forgot-feedback" class="auth-feedback"></p>
+
+                        <p class="auth-switch">
+                            Remembered your password?
+                            <button id="go-login-from-forgot-btn" type="button" class="link-btn">Back to sign in</button>
+                        </p>
+                    </div>
+                </div>
+            </section>
         </section>
 
-        <section class="auth-card" aria-live="polite">
-            <h2>Student Authentication</h2>
-
-            <div id="auth-form">
-                <div class="form-group">
-                    <label for="auth-email">Email</label>
-                    <input id="auth-email" type="email" placeholder="student@university.edu" autocomplete="email">
-                </div>
-                <div class="form-group">
-                    <label for="auth-password">Password</label>
-                    <input id="auth-password" type="password" placeholder="At least 6 characters" autocomplete="current-password">
-                </div>
-                <div class="button-row">
-                    <button id="login-btn" type="button" class="btn btn-primary">Login</button>
-                    <button id="register-btn" type="button" class="btn btn-secondary">Register</button>
+        <section id="dashboard-view" class="dashboard-layout" hidden>
+            <div class="dashboard-header">
+                <div>
+                    <h1>Student Dashboard</h1>
+                    <p id="dashboard-profile-summary" class="subtitle">Submit campus issues and track their resolution status.</p>
                 </div>
             </div>
 
-            <div id="signed-in-panel" hidden>
-                <p class="signed-in-text">Signed in as <strong id="user-email"></strong></p>
-                <p id="backend-auth-status" class="auth-feedback"></p>
-                <button id="logout-btn" type="button" class="btn btn-secondary">Logout</button>
-            </div>
+            <div class="dashboard-grid">
+                <section class="card" aria-labelledby="submit-heading">
+                    <h2 id="submit-heading">Submit a Complaint</h2>
+                    <form id="complaint-form">
+                        <div class="form-group">
+                            <label for="complaint-title">Title</label>
+                            <input
+                                id="complaint-title"
+                                name="title"
+                                type="text"
+                                maxlength="150"
+                                placeholder="Brief summary of the issue"
+                                required
+                            >
+                        </div>
+                        <div class="form-group">
+                            <label for="complaint-category">Category</label>
+                            <select id="complaint-category" name="category" required>
+                                <option value="">Select a category</option>
+                                <option value="Facilities">Facilities &amp; Maintenance</option>
+                                <option value="Academics">Academics &amp; Faculty</option>
+                                <option value="Hostel">Hostel &amp; Dining</option>
+                                <option value="IT & Wi-Fi">IT &amp; Wi-Fi</option>
+                                <option value="Safety">Campus Safety</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="complaint-description">Description</label>
+                            <textarea
+                                id="complaint-description"
+                                name="description"
+                                rows="5"
+                                maxlength="5000"
+                                placeholder="Provide clear details such as location, time, and impact..."
+                                required
+                            ></textarea>
+                        </div>
+                        <button id="submit-complaint-btn" type="submit" class="btn btn-primary btn-full">
+                            Submit Complaint
+                        </button>
+                        <p id="complaint-form-feedback" class="auth-feedback" aria-live="polite"></p>
+                    </form>
+                </section>
 
-            <p id="auth-feedback" class="auth-feedback"></p>
+                <section class="card" aria-labelledby="complaints-heading">
+                    <div class="card-header-row">
+                        <div class="card-title-group">
+                            <h2 id="complaints-heading">My Complaints</h2>
+                            <span id="complaints-count" class="count-pill">0</span>
+                        </div>
+                        <button id="refresh-complaints-btn" type="button" class="btn btn-secondary btn-sm">
+                            Refresh
+                        </button>
+                    </div>
+
+                    <p id="complaints-state" class="list-state" aria-live="polite"></p>
+                    <div id="complaints-list" class="complaints-list"></div>
+                </section>
+            </div>
         </section>
     </main>
 
     <script src="{{ url_for('static', filename='js/main.js') }}"></script>
     <script type="module" src="{{ url_for('static', filename='js/auth.js') }}"></script>
+    <script type="module" src="{{ url_for('static', filename='js/complaints.js') }}"></script>
 </body>
 </html>

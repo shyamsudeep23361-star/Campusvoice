@@ -5,6 +5,7 @@
 
 # Firebase & service account credentials
 firebase-credentials.json
+*firebase-adminsdk*.json
 *service-account*.json
 *.pem
 *.key
@@ -14,6 +15,7 @@ __pycache__/
 *.py[cod]
 *$py.class
 .venv/
+.venv312/
 venv/
 env/
 .pytest_cache/
