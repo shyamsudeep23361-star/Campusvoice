@@ -1,0 +1,28 @@
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Firebase & service account credentials
+firebase-credentials.json
+*service-account*.json
+*.pem
+*.key
+
+# Python cache & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+# Private Firebase credentials
+campusvoice-b6168-firebase-adminsdk-fbsvc-bd07523c5e.json
+.env

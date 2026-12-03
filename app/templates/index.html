@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusVoice</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <main class="container">
+        <header class="hero">
+            <h1>CampusVoice</h1>
+            <p class="subtitle">Student feedback &amp; campus community platform</p>
+        </header>
+
+        <section class="status-card" aria-live="polite">
+            <h2>System Status</h2>
+            <p id="health-status" class="status-text">Checking backend connection...</p>
+        </section>
+
+        <section class="auth-card" aria-live="polite">
+            <h2>Student Authentication</h2>
+
+            <div id="auth-form">
+                <div class="form-group">
+                    <label for="auth-email">Email</label>
+                    <input id="auth-email" type="email" placeholder="student@university.edu" autocomplete="email">
+                </div>
+                <div class="form-group">
+                    <label for="auth-password">Password</label>
+                    <input id="auth-password" type="password" placeholder="At least 6 characters" autocomplete="current-password">
+                </div>
+                <div class="button-row">
+                    <button id="login-btn" type="button" class="btn btn-primary">Login</button>
+                    <button id="register-btn" type="button" class="btn btn-secondary">Register</button>
+                </div>
+            </div>
+
+            <div id="signed-in-panel" hidden>
+                <p class="signed-in-text">Signed in as <strong id="user-email"></strong></p>
+                <p id="backend-auth-status" class="auth-feedback"></p>
+                <button id="logout-btn" type="button" class="btn btn-secondary">Logout</button>
+            </div>
+
+            <p id="auth-feedback" class="auth-feedback"></p>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script type="module" src="{{ url_for('static', filename='js/auth.js') }}"></script>
+</body>
+</html>
